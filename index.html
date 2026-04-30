@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTRO XELL - 30 Levels</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NOTE PERINGATAN AWAL -->
+    <div id="note-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-frame note-frame">
+            <h2 style="color: #f1c40f;">⚠️ INSTRUKSI MISI</h2>
+            <p>Peringatan, Hati-hati banyak jebakan yang tiba-tiba muncul!</p>
+            <button class="btn-understand" onclick="uiClick(); closeNoteAndStart()">SAYA MENGERTI</button>
+        </div>
+    </div>
+
+    <!-- Menu Utama -->
+    <div id="main-menu" class="screen">
+        <div class="menu-content">
+            <h1>ASTRO XELL</h1>
+            <div class="menu-buttons">
+                <button onclick="uiClick(); showLevelSelect()">
+                    <svg class="menu-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="white"/></svg>
+                    Mulai Misi
+                </button>
+                <button onclick="uiClick(); toggleSettings()" class="btn-settings">
+                    <svg class="menu-icon" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" fill="white"/></svg>
+                    Pengaturan
+                </button>
+            </div>
+            <p class="studio-text">PLAYFORCE STUDIO</p>
+        </div>
+    </div>
+
+    <!-- Pemilihan Level -->
+    <div id="level-select-screen" class="screen" style="display: none;">
+        <h2>Pilih Sektor (1-30)</h2>
+        <div id="level-grid" class="level-grid"></div>
+        
+        <div class="level-select-footer">
+            <button onclick="uiClick(); resetAllProgress()" style="background: #e74c3c;">🔄 Reset Data</button>
+            <button onclick="uiClick(); showMainMenu()" style="background: #34495e;">Kembali</button>
+        </div>
+    </div>
+
+    <!-- Container Game -->
+    <div id="game-container" style="display: none;">
+        <div class="game-info">
+            <div class="stats">
+                <div class="stat-item"><span class="icon">🚩</span> Level: <span id="level-display">1</span></div>
+                <div class="stat-item"><span id="heart-icon" class="icon">❤️</span> Oksigen: <span id="life-count">10</span></div>
+                <div class="stat-item"><span id="skull-icon" class="icon">💀</span> Gagal: <span id="death-count">0</span></div>
+                <button onclick="uiClick(); toggleSettings()" style="padding: 5px 10px; background: #34495e; border: 1px solid white;">⚙️</button>
+            </div>
+        </div>
+        <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <!-- Modal Pengaturan -->
+    <div id="settings-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-frame">
+            <h2>⚙️ SISTEM</h2>
+            <div class="settings-list">
+                <div class="setting-item" onclick="toggleBGM()"><span id="bgm-icon" class="icon">🎵</span><span id="bgm-text">Musik: ON</span></div>
+                <div class="setting-item" onclick="toggleSFX()"><span id="sfx-icon" class="icon">🔊</span><span id="sfx-text">Suara: ON</span></div>
+                <div class="setting-item" onclick="backToLevels(); toggleSettings();"><span class="icon">🚩</span><span>Pilih Sektor</span></div>
+            </div>
+            <button onclick="uiClick(); toggleSettings()" style="margin-top: 20px; background: #95a5a6; width: 100%;">TUTUP</button>
+        </div>
+    </div>
+    
+    <!-- Modal Status -->
+    <div id="status-screen" class="modal-overlay" style="display: none;">
+        <div class="modal-frame">
+            <h1 id="status-text">BERHASIL!</h1>
+            <p id="final-stats"></p>
+            <div class="modal-buttons">
+                <button id="btn-continue" class="btn-modal btn-red" onclick="uiClick(); nextLevel()"><span>➡️</span> LANJUTKAN</button>
+                <button id="btn-restart" class="btn-modal btn-red" onclick="uiClick(); restartCurrentLevel()"><span>🔄</span> ULANG</button>
+                <button id="btn-menu" class="btn-modal btn-red" onclick="uiClick(); backToLevels()"><span>☰</span> MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
